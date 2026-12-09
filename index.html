@@ -192,7 +192,7 @@
          含めて図面が枠に収まるよう、plan-wrap は残りの高さで決まる。
          残る通知はすべて1行に収まるため、全幅で1行分だけ確保する */
       body.fit-single .notice { flex: 0 0 auto; height: 1.7em; }
-      /* 未配置の壁は図面の下の帯いっぱいに横に並べ、「＋ 置く」まで見せる。
+      /* 未配置の壁は図面の下の帯いっぱいに横に並べ、追加ボタンまで見せる。
          部屋ごとに壁の種類の数が違っても帯は必ず1行に収め、帯の高さが
          変わって図面の表示領域が動かないようにする */
       body.fit-single .tray-section {
@@ -201,10 +201,8 @@
       body.fit-single .tray-section h2 { font-size: 0.95rem; white-space: nowrap; padding-top: 0.45rem; }
       body.fit-single .tray-grid { flex: 1 1 auto; min-width: 0; margin-top: 0; display: flex; flex-wrap: nowrap; gap: 0.4rem; }
       body.fit-single .tray-grid > li { flex: 1 1 0; min-width: 0; }
-      body.fit-single .tray-main { flex-wrap: nowrap; }
-      body.fit-single .tray-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      body.fit-single .tray-row { padding: 0.3rem 0.45rem; flex-wrap: nowrap; }
-      body.fit-single .tray-row .btn { padding: 0.25rem 0.85rem; white-space: nowrap; }
+      body.fit-single .tray-row { padding: 0.3rem 0.35rem; flex-wrap: nowrap; }
+      body.fit-single .tray-row .btn { padding: 0.25rem 0.6rem; white-space: nowrap; }
       /* 右列は列の中でだけスクロールさせ、ページ自体は動かさない。
          ツラ合わせの下げ量は、1行に収めた表示切替の高さに合わせる */
       body.fit-single .side-column { height: 100%; min-height: 0; overflow-y: auto; padding-top: 0; }
@@ -231,14 +229,8 @@
            部屋を切り替えても帯の高さ（＝図面の高さ）が変わらない */
         body.fit-single .tray-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.35rem; width: 100%; }
         body.fit-single .tray-grid > li { flex: none; min-width: 0; }
-        body.fit-single .tray-row { flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 0.3rem; padding: 0.35rem 0.4rem; }
-        body.fit-single .tray-main { gap: 0.35rem; }
-        body.fit-single .tray-main .swatch.big { width: 1.1rem; height: 0.7rem; }
-        body.fit-single .tray-text { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
-        body.fit-single .tray-name { font-size: 0.74rem; font-weight: 500; white-space: normal; overflow: visible; text-overflow: clip; }
-        body.fit-single .tray-meta { display: none; }
-        body.fit-single .tray-left { margin-left: 0; font-size: 0.7rem; }
-        body.fit-single .tray-row .acts { margin-left: 0; display: block; }
+        body.fit-single .tray-row { align-items: stretch; flex-wrap: nowrap; padding: 0.3rem 0.35rem; }
+        body.fit-single .tray-row .swatch.big { width: 1.1rem; height: 0.7rem; }
         body.fit-single .tray-row .btn { width: 100%; padding: 0.2rem 0.4rem; font-size: 0.78rem; min-height: 1.9rem; }
         body.fit-single .side-column { max-height: 24dvh; }
       }
@@ -313,16 +305,19 @@
       .rule-label { font-weight: 500; font-size: 0.875rem; }
       .rule-detail { margin-top: 0.25rem; font-size: 0.875rem; line-height: 1.7; color: var(--dim); }
 
-      .tray-main { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; min-width: 0; }
-      .tray-left { margin-left: 0.35rem; font-size: 0.75rem; color: var(--dim); white-space: nowrap; }
-      .tray-name { min-width: 0; overflow-wrap: anywhere; }
-      .tray-main { flex-wrap: wrap; }
       .tray-row, .saved-row { display: flex; flex-wrap: nowrap; align-items: center; gap: 0.4rem; }
-      .tray-row { padding: 0.35rem 0.5rem; }
+      .tray-row { padding: 0.3rem 0.35rem; }
       .saved-row { flex-wrap: wrap; }
       .tray-row .btn { padding: 0.25rem 0.8rem; font-size: 0.8rem; white-space: nowrap; }
+      /* 壁種名＋残数をまとめた追加ボタン：トレイ幅いっぱいに広げ、
+         色見本と「1350mm（残○枚）」などをボタンの中に表示する */
+      .tray-row .tray-add-btn {
+        flex: 1 1 auto; width: 100%; min-width: 0;
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      }
+      .tray-row .tray-add-btn > span:last-child { overflow: hidden; text-overflow: ellipsis; }
       .swatch.big { height: 0.7rem; width: 1.3rem; }
-      .tray-row .acts, .saved-row .acts { margin-left: auto; display: flex; gap: 0.5rem; }
+      .saved-row .acts { margin-left: auto; display: flex; gap: 0.5rem; }
       .saved-name { display: block; font-size: 0.875rem; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 12rem; }
       .saved-meta { display: block; font-size: 0.75rem; color: var(--dim); }
 
@@ -342,9 +337,7 @@
       .dashed { border-style: dashed; }
       .file-input { display: none; }
 
-      /* 「＋置く」ボタン内の残数表示はPC表示では出さない
-         （スマホ用メディアクエリの中でだけ表示する） */
-      .btn-left-count { display: none; }
+      /* 追加ボタンの表記はPC・スマホ共通でボタン内にまとめる */
 
       /* ================================================================
          スマホ表示（狭い画面幅）専用のUI（2026-12-08指示）
@@ -356,7 +349,7 @@
            横並びにする。壁未選択時は「基本配置」だけがその行に出る
          ・書き出しは右上（展示室タブの行の右側）の「出力」ボタンに一本化し、
            押すとPDF／JPEGの選択メニューを出す。一番下の書き出しボタンは無し
-         ・「未配置の壁」の見出しは出さず、残数は「＋置く」ボタンの中に
+         ・「未配置の壁」の見出しは出さず、壁種名と残数をボタンの中に
            入れて、壁ごとの表示をコンパクトにする
          ・「JSONファイルから読み込む」は出さない
          PC表示（921px以上）は「基本配置」への文言変更以外は従来のまま。
@@ -437,22 +430,27 @@
            名前入力・保存ボタン・保存済み一覧は残す */
         .save-panel h2 { display: none; }
         .save-panel .btn-row { display: none; }
-        /* 未配置の壁：見出しは出さず、1行の細いカードにコンパクト化。
-           残数は別の場所に出さず「＋置く」ボタンの中に入れる */
+        /* 未配置の壁：見出しは出さず、2列グリッドのコンパクトなカードに
+           並べる（展示室2の4種なら2×2）。各カードは壁種名と残数を
+           まとめたボタン1つだけを置く */
         body.fit-single .tray-section { flex-direction: column; gap: 0.35rem; }
         body.fit-single .tray-section h2 { display: none; }
-        body.fit-single .tray-grid { display: flex; flex-direction: column; gap: 0.35rem; width: 100%; margin-top: 0; }
+        body.fit-single .tray-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem; width: 100%; margin-top: 0; }
         body.fit-single .tray-grid > li { flex: none; min-width: 0; }
         body.fit-single .tray-row {
-          flex-direction: row; align-items: center; flex-wrap: nowrap;
-          gap: 0.4rem; padding: 0.3rem 0.5rem;
+          align-items: stretch; flex-wrap: nowrap;
+          padding: 0.3rem 0.35rem;
         }
-        body.fit-single .tray-main { flex-wrap: nowrap; gap: 0.35rem; }
-        body.fit-single .tray-name { font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        body.fit-single .tray-left { display: none; }
-        body.fit-single .tray-row .acts { margin-left: auto; display: block; }
-        body.fit-single .tray-row .btn { width: auto; padding: 0.25rem 0.7rem; font-size: 0.8rem; min-height: 2rem; white-space: nowrap; }
-        .btn-left-count { display: inline; }
+        body.fit-single .tray-row .btn { width: 100%; padding: 0.25rem 0.3rem; font-size: 0.72rem; min-height: 2rem; white-space: normal; }
+        /* 「扉付き（大）（残○枚）」が2列グリッドでも省略されず全部
+           読めるようにする：省略表示（ellipsis）を解除し、色見本と
+           余白を詰めて、収まらない場合は改行を許可する */
+        .tray-row .tray-add-btn { gap: 0.25rem; }
+        .tray-row .tray-add-btn > span:last-child {
+          overflow: visible; text-overflow: clip; white-space: normal;
+          line-height: 1.3; overflow-wrap: anywhere;
+        }
+        body.fit-single .tray-row .swatch.big { width: 0.95rem; height: 0.6rem; }
       }
 
       /* ---- 印刷時だけ白地にする（手書きで書き足せるように） ---- */
@@ -793,8 +791,15 @@
       var fmt = function (v) { return (Math.round(v * 10) / 10).toFixed(1); };
       var fmt2 = function (v) { return (Math.round(v * 100) / 100).toFixed(2); };
       var keyOf = function (t, n) { return t + ":" + n; };
+      // 扉付き壁の表示名はサイズを出さず、全体の長さで「大」「小」に
+      // 振り分ける（展示室1: 1350＋524→大／展示室2: 1350＋668→大・
+      // 1120＋431→小／展示室3: 1350＋432→小）。実寸データ
+      // （mainMm／doorMm）は従来どおり保持し、表示名だけの変更。
+      var doorLabel = function (t) {
+        return t.mainMm + t.doorMm >= 1800 ? "扉付き（大）" : "扉付き（小）";
+      };
       var typeLabel = function (t) {
-        return t.doorMm > 0 ? "扉付き " + t.mainMm + "＋" + t.doorMm + "mm" : t.mainMm + "mm";
+        return t.doorMm > 0 ? doorLabel(t) : t.mainMm + "mm";
       };
       function panelColor(t) {
         if (t.doorMm > 0) {
@@ -1131,7 +1136,7 @@
         var t = typeById.get(p.t);
         if (!t) return "不明な壁";
         if (p.folded) return t.mainMm + "（扉を畳む）";
-        return t.doorMm > 0 ? "扉付き" + t.mainMm + "+" + t.doorMm : "" + t.mainMm;
+        return t.doorMm > 0 ? doorLabel(t) : "" + t.mainMm;
       }
       function checkRules(room, panels, types) {
         var typeById = new Map(types.map(function (t) { return [t.id, t]; }));
@@ -1673,7 +1678,7 @@
         var viewPlaced = viewRooms.reduce(function (s, r) { return s + r.layout.length; }, 0);
         if (viewPlaced === 0) {
           html += '<text x="' + viewW / 2 + '" y="' + (viewD / 2 - 0.35) + '" text-anchor="middle" font-size="0.5" style="fill:var(--dim)">壁はまだ置かれていません</text>';
-          html += '<text x="' + viewW / 2 + '" y="' + (viewD / 2 + 0.35) + '" text-anchor="middle" font-size="0.42" style="fill:var(--dim)">「基本配置」か下の「＋ 置く」から始めてください</text>';
+          html += '<text x="' + viewW / 2 + '" y="' + (viewD / 2 + 0.35) + '" text-anchor="middle" font-size="0.42" style="fill:var(--dim)">「基本配置」か下の壁ボタンから始めてください</text>';
         }
         svg.innerHTML = html;
         svg.querySelectorAll(".panel-g").forEach(function (g) {
@@ -1760,21 +1765,16 @@
             var left = t.count - placed;
             var li = document.createElement("li");
             li.className = "card tray-row";
-            li.innerHTML = '<span class="tray-main"><span class="swatch big" style="background-color:' + panelColor(t) + '"></span><span class="tray-name">' + esc(typeLabel(t)) + '</span><span class="tray-left">残り ' + left + " 枚</span></span>";
             var b = document.createElement("button");
             b.type = "button";
-            b.className = "btn outline-accent";
-            // 残数はスマホではボタンの中に入れて表示する（PCでは
-            // .btn-left-count を CSS で隠し、従来どおり横の「残りN枚」
-            // だけが見える）。
-            b.innerHTML = "＋ 置く" + '<span class="btn-left-count">（残り ' + left + " 枚）</span>";
+            b.className = "btn outline-accent tray-add-btn";
+            // 壁種の名前と残数をボタンの中にまとめて表示する
+            // （別の壁名表示と「＋置く」の文言は出さない）。
+            b.innerHTML = '<span class="swatch big" style="background-color:' + panelColor(t) + '" aria-hidden="true"></span><span>' + esc(typeLabel(t)) + "（残" + left + "枚）</span>";
             b.disabled = left <= 0;
-            b.setAttribute("aria-label", typeLabel(t) + "を1枚置く");
+            b.setAttribute("aria-label", typeLabel(t) + "を1枚置く（残" + left + "枚）");
             b.addEventListener("click", function () { addPanel(t); });
-            var acts = document.createElement("span");
-            acts.className = "acts";
-            acts.appendChild(b);
-            li.appendChild(acts);
+            li.appendChild(b);
             $("trayList").appendChild(li);
           });
         }
